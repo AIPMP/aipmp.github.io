@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIPMP 게임 런처</title>
+<meta name="description" content="하나만 설치하면 AI Program Makers &amp; Pioneers 의 모든 게임을 즐길 수 있어요. 런처로 실행하면 전체화면으로 더 넓게! 무료·광고 없음·PC/안드로이드/아이폰">
+<!-- 링크 미리보기(카페·카톡·SNS): 없으면 페이지의 첫 그림(대표 배너)과 본문 글을 가져간다. 그림은 tools\make_og.py 로 만든다 -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aipmp.github.io/">
+<meta property="og:site_name" content="AIPMP 놀이터">
+<meta property="og:title" content="AIPMP 게임 런처">
+<meta property="og:description" content="하나만 설치하면 AI Program Makers &amp; Pioneers 의 모든 게임을 즐길 수 있어요. 런처로 실행하면 전체화면으로 더 넓게! 무료·광고 없음·PC/안드로이드/아이폰">
+<meta property="og:image" content="https://aipmp.github.io/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIPMP 게임 런처 — 게임 아이콘 모음">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIPMP 게임 런처">
+<meta name="twitter:description" content="하나만 설치하면 AI Program Makers &amp; Pioneers 의 모든 게임을 즐길 수 있어요. 런처로 실행하면 전체화면으로 더 넓게! 무료·광고 없음·PC/안드로이드/아이폰">
+<meta name="twitter:image" content="https://aipmp.github.io/og.png?v=2">
+<meta name="theme-color" content="#1a1240">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/Icon-192.png">
+<link rel="apple-touch-icon" href="/icons/Icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AIPMP 게임">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #120d2e; --ink: #fff; --ink2: rgba(255,255,255,.74); --ink3: rgba(255,255,255,.5);
+    --card: rgba(34,27,78,.82); --line: rgba(255,255,255,.12);
+    --hot: #ff5fa2; --mint: #33e0c1; --gold: #ffcf4a; --violet: #8a6bff;
+    --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  img { display: block; }
+
+  /* 배경: 미드저니 그림 + 어둡게 + 별빛 */
+  #sky { position: fixed; inset: 0; z-index: -2; background: #120d2e url(bg.webp) center top / cover no-repeat; filter: brightness(1.25) saturate(1.15); }
+  #sky::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(18,13,46,0) 0%, rgba(18,13,46,.22) 45%, rgba(14,10,36,.78) 100%); }
+  @media (min-width: 900px) { #sky { background-size: cover; filter: saturate(1.1); } }
+
+  /* 상단 바 */
+  header { position: sticky; top: 0; z-index: 20; padding: calc(10px + var(--safe-t)) 16px 10px;
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(180deg, rgba(20,14,52,.92), rgba(20,14,52,.6)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line); }
+  .logo { width: 38px; height: 38px; border-radius: 12px; box-shadow: 0 4px 14px rgba(138,107,255,.5); }
+  .brand b { display: block; font-size: 17px; font-weight: 900; letter-spacing: -.3px; }
+  .brand span { display: block; font-size: 11.5px; color: var(--ink3); margin-top: 1px; }
+  header .sp { flex: 1; }
+  .hb { border: 0; border-radius: 12px; padding: 9px 14px; font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: none; }
+  @media (max-width: 420px) { .brand span { display: none; } .hb { padding: 8px 11px; font-size: 13.5px; } }
+  #exitBtn { background: rgba(255,90,110,.18); color: #ffb3bd; border: 1px solid rgba(255,90,110,.45); }
+  #installBtn { background: linear-gradient(90deg, var(--hot), #ff8a4c); color: #fff; box-shadow: 0 6px 18px rgba(255,95,162,.45); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 14px 16px calc(40px + var(--safe-b)); }
+
+  /* 대표 게임 배너 */
+  #hero { position: relative; height: clamp(300px, 52vw, 400px); border-radius: 26px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5); border: 1px solid var(--line); background: rgba(34,24,79,.55); touch-action: pan-y; user-select: none; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+  .slide.on { opacity: 1; pointer-events: auto; }
+  .slide .wash { position: absolute; inset: 0; background: radial-gradient(120% 90% at 85% 30%, var(--c) 0%, transparent 60%), linear-gradient(135deg, rgba(29,20,80,.85) 20%, color-mix(in srgb, var(--c) 45%, transparent)); opacity: .92; }
+  .slide .blur { position: absolute; inset: -30px; background-size: cover; background-position: center; filter: blur(28px) saturate(1.3); opacity: .35; }
+  .fan { position: absolute; right: 3%; bottom: -10%; width: 52%; height: 100%; }
+  .fan img { position: absolute; bottom: 0; height: 84%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 16px;
+    border: 3px solid rgba(255,255,255,.85); box-shadow: 0 18px 36px rgba(0,0,0,.55); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  .fan img:nth-child(1) { left: 6%;  transform: rotate(-11deg) translateY(16%); }
+  .fan img:nth-child(2) { left: 31%; transform: translateY(2%); z-index: 2; height: 92%; }
+  .fan img:nth-child(3) { left: 58%; transform: rotate(10deg) translateY(16%); }
+  .slide:not(.on) .fan img { transform: translateY(40%) rotate(0); }
+  .htx { position: absolute; left: 6%; top: 50%; transform: translateY(-50%); width: 46%; z-index: 3; }
+  .htx .ico { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.45), 0 0 0 3px rgba(255,255,255,.25); margin-bottom: 14px; }
+  .htx .kick { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .5px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.18); margin-bottom: 8px; }
+  .htx h2 { margin: 0; font-size: clamp(24px, 4.6vw, 40px); font-weight: 900; letter-spacing: -.8px; line-height: 1.12; text-shadow: 0 3px 14px rgba(0,0,0,.45); }
+  .htx p { margin: 8px 0 18px; font-size: clamp(13px, 1.9vw, 17px); color: rgba(255,255,255,.88); line-height: 1.45; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  .play { border: 0; border-radius: 16px; padding: 13px 22px; font-size: 17px; font-weight: 900; color: #1c1240;
+    background: linear-gradient(90deg, var(--gold), #ffe08a); box-shadow: 0 10px 26px rgba(255,207,74,.45); display: inline-flex; align-items: center; gap: 8px; }
+  .play:active { transform: scale(.97); }
+  .dots { position: absolute; left: 6%; bottom: 16px; display: flex; gap: 7px; z-index: 4; }
+  .dots i { width: 8px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.4); transition: width .3s, background .3s; }
+  .dots i.on { width: 24px; background: #fff; }
+  @media (max-width: 560px) {
+    #hero { height: 410px; }
+    .htx { left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto; padding: 0 20px 44px;
+      background: linear-gradient(0deg, rgba(14,10,40,.92) 30%, transparent); padding-top: 60px; }
+    .htx .ico { width: 54px; height: 54px; margin-bottom: 10px; }
+    .fan { left: 6%; right: 6%; width: auto; top: -2%; bottom: auto; height: 88%; }
+    .fan img { height: 84%; } .fan img:nth-child(2) { height: 92%; left: 31.5%; }
+    .fan img:nth-child(1) { left: 2%; } .fan img:nth-child(3) { left: 64%; }
+    .dots { left: 20px; bottom: 18px; }
+  }
+
+  /* 이어서 하기 */
+  .sec { display: flex; align-items: baseline; gap: 8px; margin: 26px 2px 12px; }
+  .sec h3 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -.3px; }
+  .sec span { font-size: 13px; color: var(--ink3); }
+  #recent { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  #recent::-webkit-scrollbar { display: none; }
+  .rc { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 16px; border: 1px solid var(--line);
+    background: var(--card); backdrop-filter: blur(10px); font-weight: 800; font-size: 14px; }
+  .rc img { width: 40px; height: 40px; border-radius: 12px; }
+  .rc small { display: block; font-size: 11.5px; color: var(--mint); font-weight: 700; }
+
+  /* 설치 안내 띠 (브라우저에서 볼 때) */
+  #installBand { margin-top: 16px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px;
+    background: linear-gradient(90deg, rgba(255,95,162,.22), rgba(138,107,255,.22)); border: 1px solid rgba(255,140,190,.4); }
+  #installBand .em { font-size: 28px; }
+  #installBand b { display: block; font-size: 15px; } #installBand span { display: block; font-size: 12.5px; color: var(--ink2); margin-top: 2px; }
+  #installBand .sp { flex: 1; }
+
+  /* 게임 카드 */
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+  .gc { position: relative; border: 0; padding: 0; text-align: left; border-radius: 22px; overflow: hidden; background: var(--card);
+    box-shadow: 0 12px 28px rgba(0,0,0,.42); transition: transform .18s, box-shadow .18s; aspect-ratio: 3 / 4.25; display: flex; flex-direction: column; }
+  .gc:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(0,0,0,.55), 0 0 0 2px var(--c); }
+  .gc:active { transform: scale(.98); }
+  .gc .cov { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--c); }
+  .gc .cov img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+  .gc:hover .cov img { transform: scale(1.06); }
+  .gc .cov::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(16,11,44,.95)); }
+  .gc .cov .noshot { width: 100%; height: 100%; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 80%, #fff 0%), #1d1450); }
+  .gc .cov .noshot img { width: 46%; height: auto; border-radius: 22%; box-shadow: 0 12px 26px rgba(0,0,0,.4); }
+  .gc .bot { position: relative; padding: 0 12px 12px; margin-top: -34px; z-index: 2; }
+  .gc .ico { width: 48px; height: 48px; border-radius: 14px; box-shadow: 0 6px 16px rgba(0,0,0,.5), 0 0 0 2px rgba(255,255,255,.7); margin-bottom: 7px; }
+  .gc b { display: block; font-size: 16px; font-weight: 900; letter-spacing: -.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gc .tl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; color: var(--ink2); margin-top: 3px; line-height: 1.38; min-height: 2.76em; }
+  .gc .go { position: absolute; right: 12px; bottom: 14px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--c); box-shadow: 0 6px 14px rgba(0,0,0,.45); font-size: 14px; }
+  .gc .tl { padding-right: 40px; }
+  .badge { position: absolute; top: 10px; left: 10px; z-index: 3; font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 999px; color: #1c1240; background: var(--gold); box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+  .badge.r { background: var(--mint); }
+  .tags { position: absolute; top: 10px; right: 10px; z-index: 3; display: flex; gap: 4px; }
+  .tags i { font-style: normal; font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: rgba(16,11,44,.7); color: #fff; backdrop-filter: blur(6px); }
+  @media (max-width: 640px) { .tags { display: none; } }
+  .msg { text-align: center; padding: 40px 10px; color: var(--ink2); }
+
+  /* 대화상자: 한 번 뜨면 크기 고정. 내용만 안에서 스크롤 */
+  .dim { position: fixed; inset: 0; z-index: 50; background: rgba(6,4,20,.7); backdrop-filter: blur(6px); display: grid; place-items: center; animation: fi .18s; }
+  @keyframes fi { from { opacity: 0; } }
+  .dlg { display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #1e1650; border: 1px solid rgba(255,255,255,.16);
+    box-shadow: 0 30px 80px rgba(0,0,0,.6); animation: pop .22s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes pop { from { transform: scale(.92); opacity: 0; } }
+  .dlg.big { width: min(92vw, 460px); height: min(86vh, 780px); }
+  .dlg.small { width: min(90vw, 340px); height: 214px; }
+  .dlg.mid { width: min(90vw, 380px); height: min(80vh, 420px); }
+  .dhead { position: relative; flex: none; height: 150px; overflow: hidden; background: var(--c); }
+  .dhead .bg { position: absolute; inset: -20px; background-size: cover; background-position: center top; filter: blur(6px) brightness(.7); }
+  .dhead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, #1e1650); }
+  .dhead .row { position: absolute; left: 18px; right: 18px; bottom: 12px; z-index: 2; display: flex; align-items: flex-end; gap: 14px; }
+  .dhead .ico { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 10px 24px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.8); flex: none; }
+  .dhead h2 { margin: 0; font-size: 23px; font-weight: 900; letter-spacing: -.5px; }
+  .dhead p { margin: 3px 0 0; font-size: 13px; color: var(--ink2); }
+  .dx { position: absolute; top: 12px; right: 12px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0,0,0,.45); font-size: 18px; }
+  .dbody { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 18px 8px; }
+  .dbody h4 { margin: 14px 0 8px; font-size: 14px; color: var(--ink3); font-weight: 800; }
+  .dbody h4:first-child { margin-top: 2px; }
+  .shots { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .shots img { flex: none; height: 300px; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; border-radius: 14px; scroll-snap-align: start; border: 1px solid var(--line); }
+  .yt { position: relative; width: 62%; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .dtext { font-size: 14.5px; line-height: 1.6; color: var(--ink2); margin: 0; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chips i { font-style: normal; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .dfoot { flex: none; display: flex; gap: 10px; padding: 12px 18px calc(16px + var(--safe-b) * .5); border-top: 1px solid var(--line); background: #1a1346; }
+  .dfoot button { flex: 1; border: 0; border-radius: 14px; padding: 13px; font-weight: 900; font-size: 15.5px; }
+  .dfoot .no { background: rgba(255,255,255,.12); }
+  .dfoot .yes { flex: 1.6; background: linear-gradient(90deg, var(--gold), #ffe08a); color: #1c1240; box-shadow: 0 8px 20px rgba(255,207,74,.35); }
+  .dfoot .danger { background: linear-gradient(90deg, #ff5a6e, #ff7d63); color: #fff; box-shadow: 0 8px 20px rgba(255,90,110,.35); }
+  .stitle { flex: none; padding: 16px 18px 6px; font-size: 18px; font-weight: 900; }
+  .sbody { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 18px; color: var(--ink2); font-size: 14.5px; line-height: 1.6; }
+  .sbody ol { margin: 6px 0 0; padding-left: 20px; } .sbody li { margin-bottom: 6px; }
+
+  /* 게임으로 넘어갈 때 */
+  #warp { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; background: radial-gradient(circle, var(--c) 0%, #120d2e 70%); }
+  #warp.on { display: grid; animation: fi .25s; }
+  #warp img { width: 110px; height: 110px; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,.5); animation: zoom 1.2s ease-in-out infinite alternate; }
+  #warp p { text-align: center; font-weight: 900; font-size: 18px; margin-top: 18px; }
+  @keyframes zoom { to { transform: scale(1.08); } }
+  footer { text-align: center; font-size: 12px; color: var(--ink3); margin-top: 34px; }
+  footer a { color: var(--ink2); }
+</style>
+  <!-- 접속 카운터 (통계: VisitStats). GitHub Pages 주소에서 열렸을 때만 센다. -->
+  <script>
+    (function () {
+      try {
+        if (!/\.github\.io$/.test(location.hostname)) return;
+        var APP = 'launcher';
+        var today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+        var isNew = false;
+        try {
+          var k = 'vc_day_' + APP;
+          if (localStorage.getItem(k) !== today) { localStorage.setItem(k, today); isNew = true; }
+        } catch (e) {}
+        var src = /; wv\)/.test(navigator.userAgent) ? 'apk' : 'web';
+        fetch('https://fderhgftwfsbaumlkxxe.supabase.co/rest/v1/rpc/track_visit', {
+          method: 'POST', keepalive: true,
+          headers: { 'apikey': 'sb_publishable_CegmHgYuVKWcXKoV54fiKg_ylq3F2xL', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_app: APP, p_src: src, p_new: isNew })
+        }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
+  <!-- 접속 카운터 자리 -->
+</head>
+<body>
+<div id="sky"></div>
+<header>
+  <img class="logo" src="/icons/Icon-192.png" alt="">
+  <div class="brand"><b>AIPMP 게임 런처</b><span>AI Program Makers &amp; Pioneers</span></div>
+  <div class="sp"></div>
+  <button class="hb" id="installBtn" hidden>⬇ 설치</button>
+  <button class="hb" id="exitBtn" hidden>⏻ 종료</button>
+</header>
+<main>
+  <section id="hero" aria-label="추천 게임"></section>
+  <div id="installBand" hidden>
+    <div class="em">📲</div>
+    <div><b>앱으로 설치하면 모든 게임이 전체화면!</b><span>아이콘 하나로 여기 있는 게임을 다 할 수 있어요.</span></div>
+    <div class="sp"></div>
+    <button class="hb" id="installBtn2" style="background:linear-gradient(90deg,#ff5fa2,#ff8a4c);color:#fff">설치</button>
+  </div>
+  <div id="recentBox" hidden>
+    <div class="sec"><h3>이어서 하기</h3></div>
+    <div id="recent"></div>
+  </div>
+  <div class="sec"><h3>전체 게임</h3><span id="count"></span></div>
+  <div class="grid" id="grid"><div class="msg">게임 목록을 불러오는 중…</div></div>
+  <footer>새 게임은 <a href="https://cafe.naver.com/myvb" target="_blank" rel="noopener">AI Program Makers &amp; Pioneers 카페</a>에서 먼저 소식을 전해요.</footer>
+</main>
+<div id="warp"><div><img alt=""><p></p></div></div>
+
+<script>
+(function () {
+  'use strict';
+  var SB_URL = 'https://fderhgftwfsbaumlkxxe.supabase.co';
+  var SB_KEY = 'sb_publishable_CegmHgYuVKWcXKoV54fiKg_ylq3F2xL';
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua), mobile = ios || android;
+  var inapp = /NAVER\(|KAKAOTALK|FBAN|FBAV|Instagram|Line\//i.test(ua);
+  var mq = function (m) { return matchMedia('(display-mode: ' + m + ')').matches; };
+  var isApp = navigator.standalone === true || mq('standalone') || mq('minimal-ui') || (mobile && mq('fullscreen'));
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+  // 앱으로 켰을 때: 기록을 쌓지 않아야 [종료]로 창이 닫힌다
+  if (isApp) history.replaceState(null, '', location.pathname);
+
+  var GAMES = [];   // 화면에 보일 게임(런처등록된 것만)
+  var recent = load('aipmp_recent', []);
+
+  function getJSON(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function rpc(fn) {
+    return fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: '{}' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function build(apps, extra, list) {
+    var by = {}; apps.forEach(function (a) { by[a.id] = a; });
+    var out = [];
+    var on = {}; list.forEach(function (id) { on[id] = 1; });
+    apps.forEach(function (a, i) {
+      var id = a.id; if (!on[id] || !a.repo) return;
+      var x = extra[id] || {};
+      out.push({ id: id, name: a.name, color: a.color, desc: a.desc, url: '/' + a.repo + '/', icon: '/visitstats/' + (a.icon || 'icons/' + id + '.png'),
+        tagline: x.tagline || a.desc, tags: x.tags || [], shots: x.shots || 0, yt: x.yt || '', order: i });
+    });
+    return out;
+  }
+  function shot(g, n) { return '/media/' + g.id + '/' + n + '.webp'; }
+
+  // ── 그리기 ──
+  var heroTimer = null, heroIdx = 0, heroList = [];
+  function drawHero() {
+    var seen = {}, pick = [];
+    recent.forEach(function (id) { var g = find(id); if (g && !seen[id] && g.shots) { seen[id] = 1; pick.push(g); } });
+    GAMES.slice().reverse().forEach(function (g) { if (!seen[g.id] && g.shots >= 2) { seen[g.id] = 1; pick.push(g); } });
+    heroList = pick.slice(0, 5);
+    var h = $('hero');
+    if (!heroList.length) { h.hidden = true; return; }
+    h.hidden = false;
+    h.innerHTML = heroList.map(function (g, i) {
+      var imgs = [1, 2, 3].map(function (n) { return n <= g.shots ? '<img src="' + shot(g, n) + '" alt="" loading="' + (i ? 'lazy' : 'eager') + '">' : ''; }).join('');
+      var kick = recent.indexOf(g.id) === 0 ? '▶ 최근에 한 게임' : (i === 0 || g.order >= GAMES.length - 2 ? '✨ 새로 나온 게임' : '🔥 추천 게임');
+      return '<div class="slide' + (i === 0 ? ' on' : '') + '" style="--c:' + g.color + '" data-id="' + g.id + '">' +
+        '<div class="wash"></div><div class="blur" style="background-image:url(' + shot(g, 1) + ')"></div>' +
+        '<div class="fan">' + imgs + '</div>' +
+        '<div class="htx"><img class="ico" src="' + g.icon + '" alt=""><div class="kick">' + kick + '</div>' +
+        '<h2>' + esc(g.name) + '</h2><p>' + esc(g.tagline) + '</p>' +
+        '<button class="play" data-play="' + g.id + '">▶ 바로 플레이</button></div></div>';
+    }).join('') + '<div class="dots">' + heroList.map(function (g, i) { return '<i' + (i === 0 ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
+    heroIdx = 0; restartHero();
+  }
+  function showHero(i) {
+    var s = $('hero').querySelectorAll('.slide'), d = $('hero').querySelectorAll('.dots i');
+    if (!s.length) return;
+    heroIdx = (i + s.length) % s.length;
+    for (var k = 0; k < s.length; k++) { s[k].classList.toggle('on', k === heroIdx); d[k].classList.toggle('on', k === heroIdx); }
+  }
+  function restartHero() { clearInterval(heroTimer); if (heroList.length > 1) heroTimer = setInterval(function () { showHero(heroIdx + 1); }, 5500); }
+  (function () {   // 밀어서 넘기기
+    var x0 = null, h = $('hero');
+    h.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    h.addEventListener('pointerup', function (e) {
+      if (x0 == null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { showHero(heroIdx + (dx < 0 ? 1 : -1)); restartHero(); }
+      else if (!e.target.closest('.play')) { var s = h.querySelector('.slide.on'); if (s) openGame(s.getAttribute('data-id')); }
+    });
+  })();
+
+  function drawGrid() {
+    $('count').textContent = GAMES.length ? GAMES.length + '개' : '';
+    if (!GAMES.length) { $('grid').innerHTML = '<div class="msg">아직 등록된 게임이 없어요.</div>'; return; }
+    var newest = GAMES.slice(-2).map(function (g) { return g.id; });
+    $('grid').innerHTML = GAMES.slice().reverse().map(function (g) {
+      var cov = g.shots ? '<img src="' + shot(g, 1) + '" alt="" loading="lazy">' : '<div class="noshot"><img src="' + g.icon + '" alt=""></div>';
+      var badge = recent[0] === g.id ? '<span class="badge r">최근</span>' : (newest.indexOf(g.id) >= 0 ? '<span class="badge">NEW</span>' : '');
+      return '<button class="gc" style="--c:' + g.color + '" data-open="' + g.id + '">' + badge +
+        '<span class="tags">' + g.tags.slice(0, 2).map(function (t) { return '<i>' + esc(t) + '</i>'; }).join('') + '</span>' +
+        '<span class="cov">' + cov + '</span>' +
+        '<span class="bot"><img class="ico" src="' + g.icon + '" alt=""><b>' + esc(g.name) + '</b><span class="tl">' + esc(g.tagline) + '</span></span>' +
+        '<span class="go" aria-hidden="true">▶</span></button>';
+    }).join('');
+  }
+  function drawRecent() {
+    var list = recent.map(find).filter(Boolean).slice(0, 6);
+    $('recentBox').hidden = !list.length;
+    $('recent').innerHTML = list.map(function (g) {
+      return '<button class="rc" data-play="' + g.id + '"><img src="' + g.icon + '" alt=""><span>' + esc(g.name) + '<small>▶ 이어서</small></span></button>';
+    }).join('');
+  }
+  function find(id) { for (var i = 0; i < GAMES.length; i++) if (GAMES[i].id === id) return GAMES[i]; return null; }
+  function drawAll() { drawHero(); drawRecent(); drawGrid(); }
+
+  // ── 대화상자(크기 고정) ──
+  var dlg = null;
+  function closeDlg() { if (dlg) { dlg.remove(); dlg = null; } }
+  function openDlg(html, cls, color) {
+    closeDlg();
+    dlg = document.createElement('div'); dlg.className = 'dim';
+    dlg.innerHTML = '<div class="dlg ' + cls + '" style="--c:' + (color || '#8a6bff') + '">' + html + '</div>';
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) closeDlg(); });
+    document.body.appendChild(dlg);
+    return dlg;
+  }
+  function openGame(id) {
+    var g = find(id); if (!g) return;
+    var shots = ''; for (var n = 1; n <= g.shots; n++) shots += '<img src="' + shot(g, n) + '" alt="' + esc(g.name) + ' 화면 ' + n + '" loading="lazy">';
+    openDlg(
+      '<div class="dhead"><div class="bg" style="background-image:url(' + (g.shots ? shot(g, 1) : g.icon) + ')"></div>' +
+      '<button class="dx" data-close aria-label="닫기">✕</button>' +
+      '<div class="row"><img class="ico" src="' + g.icon + '" alt=""><div><h2>' + esc(g.name) + '</h2><p>' + esc(g.tagline) + '</p></div></div></div>' +
+      '<div class="dbody">' +
+        (g.yt ? '<h4>🎬 플레이 영상</h4><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(g.yt) + '?rel=0&playsinline=1" title="' + esc(g.name) + ' 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' : '') +
+        (shots ? '<h4>📸 게임 화면</h4><div class="shots">' + shots + '</div>' : '') +
+        '<h4>🎮 어떤 게임?</h4><p class="dtext">' + esc(g.desc) + '</p>' +
+        '<div class="chips">' + g.tags.map(function (t) { return '<i>#' + esc(t) + '</i>'; }).join('') + '</div>' +
+      '</div>' +
+      '<div class="dfoot"><button class="no" data-close>닫기</button><button class="yes" data-play="' + g.id + '">▶ 게임 시작</button></div>',
+      'big', g.color);
+  }
+
+  // ── 게임 실행: 런처 창 안에서 그대로 연다(종료하면 런처로 돌아옴) ──
+  function play(id) {
+    var g = find(id); if (!g) return;
+    recent = [id].concat(recent.filter(function (x) { return x !== id; })).slice(0, 8);
+    save('aipmp_recent', recent);
+    closeDlg();
+    var w = $('warp'); w.style.setProperty('--c', g.color);
+    w.querySelector('img').src = g.icon; w.querySelector('p').textContent = g.name;
+    w.classList.add('on');
+    try { sessionStorage.setItem('aipmp_launcher', isApp ? '1' : ''); } catch (e) {}
+    setTimeout(function () { if (isApp) location.replace(g.url); else location.href = g.url; }, 380);
+  }
+  window.addEventListener('pageshow', function () { $('warp').classList.remove('on'); });
+
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-play]'); if (p) { e.stopPropagation(); play(p.getAttribute('data-play')); return; }
+    var o = e.target.closest('[data-open]'); if (o) openGame(o.getAttribute('data-open'));
+  });
+
+  // ── 종료 / 뒤로 가기 ──
+  function confirmExit() {
+    openDlg('<div class="stitle">종료</div><div class="sbody" style="display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff">게임 런처를 종료할까요?</div>' +
+      '<div class="dfoot"><button class="no" data-close>아니요</button><button class="danger" id="exitYes">예</button></div>', 'small');
+    $('exitYes').onclick = function () {
+      closeDlg(); window.close();
+      setTimeout(function () {
+        openDlg('<div class="stitle">종료</div><div class="sbody">이 기기에서는 앱이 스스로 닫히지 않아요. ' + (mobile ? '홈 버튼을 눌러 나가 주세요.' : '창의 X 를 눌러 닫아 주세요.') + '</div>' +
+          '<div class="dfoot"><button class="yes" data-close>확인</button></div>', 'small');
+      }, 1200);
+    };
+  }
+  $('exitBtn').onclick = confirmExit;
+  if (isApp && !ios) {
+    $('exitBtn').hidden = false;
+    if ('CloseWatcher' in window) (function watch() {
+      var w; try { w = new CloseWatcher(); } catch (e) { return; }
+      w.onclose = function () { watch(); if (dlg) closeDlg(); else confirmExit(); };
+    })();
+  }
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && dlg) closeDlg(); });
+
+  // ── 설치 (브라우저에서 볼 때만) ──
+  var bip = null;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); bip = e; showInstall(); });
+  addEventListener('appinstalled', function () { bip = null; $('installBtn').hidden = true; $('installBand').hidden = true; });
+  function showInstall() { if (isApp) return; $('installBtn').hidden = false; $('installBand').hidden = false; }
+  if (!isApp && (ios || android || typeof navigator.install === 'function' || inapp)) showInstall();
+  function install() {
+    var direct = !inapp && (bip || (!mobile && typeof navigator.install === 'function'));
+    var steps = inapp ? ['메뉴에서 [다른 브라우저로 열기]를 누르세요.', (ios ? '사파리' : '크롬') + '에서 다시 [설치]를 누르세요.']
+      : ios ? ['사파리 아래쪽 공유 버튼(네모에서 위로 나온 화살표)을 누르세요.', '[홈 화면에 추가]를 누르세요.', '홈 화면의 AIPMP 게임 아이콘으로 여세요.']
+      : android ? ['크롬 오른쪽 위 메뉴(⋮)를 누르세요.', '[앱 설치] 또는 [홈 화면에 추가]를 누르세요.', '홈 화면의 AIPMP 게임 아이콘으로 여세요.']
+      : ['크롬이나 엣지 주소창 오른쪽의 설치 아이콘을 누르세요.'];
+    openDlg('<div class="stitle">📲 AIPMP 게임 런처 설치</div><div class="sbody">설치하면 주소창 없이 모든 게임을 전체화면으로 즐길 수 있어요. 아이콘 하나로 여기 있는 게임을 다 열어요.' +
+      (direct ? '<p>아래 [지금 설치]를 누르면 브라우저가 한 번 더 물어봐요. 거기서 [설치]를 누르세요.</p>'
+              : '<ol>' + steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>') +
+      (ios ? '<p style="font-size:13px;color:#ffd66b">아이폰은 앱과 사파리의 게임 기록이 따로 저장돼요. 하던 게임이 있으면 먼저 백업해 두세요.</p>' : '') +
+      '</div><div class="dfoot">' + (direct ? '<button class="no" data-close>닫기</button><button class="yes" id="doInstall">지금 설치</button>' : '<button class="yes" data-close>확인</button>') + '</div>', 'mid');
+    if (direct) $('doInstall').onclick = function () {
+      closeDlg();
+      if (bip) { var e = bip; bip = null; e.prompt(); } else navigator.install().catch(function () {});
+    };
+  }
+  $('installBtn').onclick = install; $('installBtn2').onclick = install;
+  if (/[?&]install\b/.test(location.search) && !isApp) setTimeout(install, 900);
+
+  // ── 시작: 지난번 목록을 먼저 보여 주고, 새 목록을 받아 다시 그린다 ──
+  var cached = load('aipmp_launcher_cache', null);
+  if (cached) { GAMES = cached; drawAll(); }
+  Promise.all([getJSON('/visitstats/apps.json'), getJSON('games.json').catch(function () { return {}; }), rpc('launcher_list')])
+    .then(function (r) { GAMES = build(r[0], r[1], r[2]); save('aipmp_launcher_cache', GAMES); drawAll(); })
+    .catch(function () { if (!cached) $('grid').innerHTML = '<div class="msg">게임 목록을 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 열어 주세요.</div>'; });
+})();
+</script>
+</body>
+</html>

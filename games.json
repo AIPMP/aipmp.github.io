@@ -1,0 +1,18 @@
+{
+ "_설명": "런처에서 쓰는 게임별 꾸밈 정보. 이름·아이콘·색·한 줄 설명은 통계 사이트(visitstats/apps.json)에서 오고, 런처에 보일지는 통계 사이트의 [런처등록]으로 정한다. shots 는 media/{id}/1.webp ~ shots 개수, yt 는 유튜브 쇼츠 영상 ID(없으면 빈 칸).",
+ "cloudisle":       { "tagline": "구름 위 작은 섬을 나만의 왕국으로", "tags": ["방치형", "건설"], "shots": 3, "yt": "V5r4twqXSfk" },
+ "formulamaster":   { "tagline": "기계 속에 숨은 식, 네가 풀 수 있을까?", "tags": ["추리", "두뇌"], "shots": 3, "yt": "Dx5TsGnqtYc" },
+ "wordchain":       { "tagline": "끝말잇기·초성 퀴즈, 낱말로 한판 붙자!", "tags": ["낱말", "대결"], "shots": 3, "yt": "1DUdza4eQmw" },
+ "jellytower":      { "tagline": "말랑말랑 젤리를 하늘 끝까지", "tags": ["캐주얼", "한 손"], "shots": 3, "yt": "MTT1k3WWkCQ" },
+ "swordmaster":     { "tagline": "불꽃으로 벼려 낸 전설의 검 74자루", "tags": ["제작", "수집"], "shots": 3, "yt": "rBe6WKC2aZQ" },
+ "turretcommand":   { "tagline": "길을 막아라! 포탑 100스테이지 방어전", "tags": ["디펜스", "전략"], "shots": 2, "yt": "DN6xCRAZs6A" },
+ "dungeoncardrush": { "tagline": "카드 한 장으로 몹 300마리를 쓸어버려라", "tags": ["액션", "로그라이크"], "shots": 3, "yt": "AWLJV6FDA3g" },
+ "squadrush":       { "tagline": "게이트를 골라 부대를 키우고 좀비 떼를 뚫어라", "tags": ["액션", "러너"], "shots": 3, "yt": "9MJX8RBAz9Y" },
+ "sneakcat":        { "tagline": "경비견 몰래 생선 훔치기 대작전", "tags": ["잠입", "퍼즐"], "shots": 3, "yt": "t_CaFjIvxm0" },
+ "baekdaematgo":    { "tagline": "AI 도리들과 1:1, 한판 치고 가실래요?", "tags": ["맞고", "보드"], "shots": 2, "yt": "xCJ5vg3DFPQ" },
+ "spotit":          { "tagline": "두 그림 속 다른 곳, 명탐정의 눈으로", "tags": ["틀린그림", "관찰"], "shots": 3, "yt": "mPoWMh5yNgc" },
+ "pawvillage":      { "tagline": "동물 친구들에게 꼭 맞는 집을 찾아 주세요", "tags": ["퍼즐", "힐링"], "shots": 3, "yt": "U1eMqUWsrx8" },
+ "longshot":        { "tagline": "바람을 읽고, 숨을 참고, 방아쇠를", "tags": ["저격", "3D"], "shots": 4, "yt": "CAnSrn58ejY" },
+ "lightningmovers": { "tagline": "이상한 집에 이상한 가구, 빈틈없이 쏙!", "tags": ["퍼즐", "시간제한"], "shots": 3, "yt": "qPsn-qwqYsE" },
+ "princessagain":   { "tagline": "보석을 맞춰 사라진 공주를 쫓아가라!", "tags": ["퍼즐", "모험"], "shots": 3, "yt": "PYjyxuSwWh8" }
+}
